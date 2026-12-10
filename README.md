@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="screenshots/logo.png" alt="Vince logo" width="112">
+  <img src="screenshots/vince-banner.png" alt="Vince logo on a blue banner" width="1280">
 </p>
 
 <h1 align="center">Vince</h1>
