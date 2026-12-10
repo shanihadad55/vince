@@ -118,25 +118,15 @@ flowchart TB
 I write a change request on my iPhone, with a photo and the screen I was on; an agent picks it up and does it, and the request turns blue on my phone once the change is really on the staging site.
 
 ```mermaid
-sequenceDiagram
-  participant P as iPhone (beta)
-  participant S as Requests server
-  participant A as AI agent
-  participant G as Tests + ship
-  participant T as Staging site
-  participant F as Figma
-  P->>S: Request text, up to 4 photos, screen context
-  S-->>P: Request number, orange
-  Note over P,A: I tell any agent "handle request N"
-  A->>S: Read the request and its photos, set "working"
-  A->>G: Code + tests, reviewer agent, npm run ship
-  G->>T: main deploys to staging
-  A->>F: Update the frame of the changed screen
-  A->>S: Set "ready" with the commit and branch
-  P->>T: Read the version the site is running
-  Note over P,T: Blue only if that version contains the request's commit
-  T-->>P: Request turns blue, with "open in staging" and "before and after"
-  Note over P,S: After go-live the request is marked published, turns green and moves to History
+flowchart TB
+  P(["iPhone, beta build<br/>✎ text + photo + screen context"]) -->|new request, orange| S[("Requests server<br/>Worker + D1, history")]
+  S -->|"I tell an agent: handle request N"| A["AI agent<br/>reads text and photos<br/>sets working"]
+  A --> G["Tests, reviewer agent,<br/>npm run ship"]
+  A -.-> F["Figma frame of<br/>the changed screen"]
+  G --> T["Staging site<br/>deploys main"]
+  G -->|"sets ready + commit"| S
+  T -->|"its version.json<br/>contains the commit"| B(["On the phone:<br/>request turns blue"])
+  B -->|"go live, published"| GR(["Green, moves<br/>to History"])
 ```
 
 **How it works, from the code**
