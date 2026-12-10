@@ -89,11 +89,11 @@ flowchart TB
     ST["Staging site<br/>auto-deploy"] --> F["Figma frame updated<br/>by the agent that<br/>changed the screen"]
     F --> OK{"Shani approves"}
     OK -->|go live| LV["Live site<br/>npm run release"]
+    OK -.->|change request| CR["New row<br/>on the board"]
   end
   PLAN --> BUILD
   BUILD -->|review clean| GATE
   GATE -->|merged| REL
-  REL -.->|change request| PLAN
 ```
 
 **The rules that make it work**
