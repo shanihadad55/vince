@@ -71,6 +71,7 @@ flowchart TB
   subgraph PLAN["Plan"]
     direction LR
     S(["Shani<br/>product owner"]) -->|task + card| B["Task board<br/>187 numbered tasks"]
+    PH(["iPhone<br/>beta change request"]) -->|request number| B
     B -->|agent claims a row| C["Own copy<br/>npm run new-copy<br/>branch name/work"]
   end
   subgraph BUILD["Build and review"]
@@ -111,6 +112,48 @@ flowchart TB
 | A ship was interrupted halfway through a merge and left the shared `main` checkout dirty, and nothing stopped another agent's ship or release from starting on top of it. | `ship` assumed it was the only process touching the shared repository. | `ship` and `release` take a lock in the shared `.git` directory, tagged with an owner token so no process can remove someone else's lock. A recovery tool snapshots an interrupted checkout to a recovery branch first, and refuses to run if `HEAD` or the index changed after the snapshot. |
 | Tests that passed in CI and in the agents' Linux sandboxes failed on my Windows machine. | The project folder has a Hebrew name. Paths built with `new URL(...).pathname` stay percent-encoded, so the files "did not exist". | Every file path is built with `fileURLToPath`. The rule is in the instructions every agent reads, and the reviewer agent flags any `.pathname` on every change. |
 | An approved parking-search screen sat in a `git stash` for more than two weeks and was nearly lost. | Work could be "set aside" without anyone being able to see it. | Nothing stays on the side: every change is a commit. An agent may only finish when `git status` is clean and `git log main..HEAD` is empty; otherwise the branch name goes on the board. |
+
+## From my phone to my AI agents, and back
+
+I write a change request on my iPhone, with a photo and the screen I was on; an agent picks it up and does it, and the request turns blue on my phone once the change is really on the staging site.
+
+```mermaid
+sequenceDiagram
+  participant P as iPhone (beta)
+  participant S as Requests server
+  participant A as AI agent
+  participant G as Tests + ship
+  participant T as Staging site
+  participant F as Figma
+  P->>S: Request text, up to 4 photos, screen context
+  S-->>P: Request number, orange
+  Note over P,A: I tell any agent "handle request N"
+  A->>S: Read the request and its photos, set "working"
+  A->>G: Code + tests, reviewer agent, npm run ship
+  G->>T: main deploys to staging
+  A->>F: Update the frame of the changed screen
+  A->>S: Set "ready" with the commit and branch
+  P->>T: Read the version the site is running
+  Note over P,T: Blue only if that version contains the request's commit
+  T-->>P: Request turns blue, with "open in staging" and "before and after"
+  Note over P,S: After go-live the request is marked published, turns green and moves to History
+```
+
+**How it works, from the code**
+
+- **The button.** A small ✎ button exists only on the staging site and local builds, never in the store app. It captures what I was looking at: the screen's heading, day or night theme, the running version, viewport size and URL. Photos are scaled down on the phone before upload.
+- **The server.** A separate Cloudflare Worker with a D1 database, apart from the app's own user reports. It accepts calls only from the staging site and local builds, and only with my personal key, which it stores as a hash. Every change to a request (status, edit, photo, trash, restore) is written to a history table.
+- **The agents' side.** One command-line script: `list` shows the open requests, `show N` prints the text and context and saves the photos into the repo, and `set N working | ready | published` moves the status. `ready` must name the commit and the branch.
+- **Colours come from what really happened, not from what an agent says.** `new`, `working` and `ready` all stay **orange**. The phone turns a request **blue** only after it fetches the staging site's `version.json` and finds the request's commit in the version that is actually running. **Green** means published on the live site, and it moves to History.
+
+<p align="center">
+  <img src="assets/screens/requests-button.png" alt="The ✎ change-request button on the left edge of the staging build" width="190">
+  <img src="assets/screens/requests-form.png" alt="New request form: the screen context line, a sample request text and an attached marked screenshot" width="190">
+  <img src="assets/screens/requests-list.png" alt="My requests: one orange request in progress and one blue request that is on the staging site" width="190">
+  <img src="assets/screens/requests-history.png" alt="History: a green request that was published on the live site" width="190">
+</p>
+
+<sub>Taken from a local build at iPhone size (390×844). The requests server was replaced in Playwright with sample requests, so no real requests, keys or addresses appear.</sub>
 
 ## Architecture
 
