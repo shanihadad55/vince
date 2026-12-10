@@ -90,10 +90,10 @@ flowchart TB
     F --> OK{"Shani approves"}
     OK -->|go live| LV["Live site<br/>npm run release"]
   end
-  C --> T
-  R -->|clean| L
-  M --> ST
-  OK -->|change request| B
+  PLAN --> BUILD
+  BUILD -->|review clean| GATE
+  GATE -->|merged| REL
+  REL -.->|change request| PLAN
 ```
 
 **The rules that make it work**
