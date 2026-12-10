@@ -67,23 +67,32 @@
 I am one person. Vince was built by me directing a team of AI coding agents from three model families (Claude, GPT/Codex and Grok), each with a name, a lane of work, and its own copy of the code. I designed the process they work in. It runs on a few plain files and scripts, and it is the reason the agents could work in parallel for weeks without breaking `main`.
 
 ```mermaid
-flowchart LR
-  S(["Shani<br/>product owner"]) -->|task + card| B["Task board<br/>187 numbered tasks"]
-  B -->|agent claims a row| C["Own copy<br/>npm run new-copy<br/>branch name/work"]
-  C --> T["Code + tests<br/>in the copy"]
-  T --> R{"bodek-kod<br/>reviewer agent"}
-  R -->|findings| T
-  R -->|clean| SH["npm run ship"]
-  subgraph GATE["ship: one at a time"]
-    SH --> L["Lock on the<br/>shared repo"]
-    L --> FT["Full test suite<br/>1,296 tests"]
-    FT -->|any failure| X["Nothing merges"]
-    FT -->|all green| M["main"]
+flowchart TB
+  subgraph PLAN["Plan"]
+    direction LR
+    S(["Shani<br/>product owner"]) -->|task + card| B["Task board<br/>187 numbered tasks"]
+    B -->|agent claims a row| C["Own copy<br/>npm run new-copy<br/>branch name/work"]
   end
-  M --> ST["Staging site<br/>auto-deploy"]
-  ST --> F["Figma frame<br/>updated by the agent<br/>that changed the screen"]
-  F --> OK{"Shani approves"}
-  OK -->|go live| LV["Live site<br/>npm run release"]
+  subgraph BUILD["Build and review"]
+    direction LR
+    T["Code + tests<br/>in the copy"] --> R{"bodek-kod<br/>reviewer agent"}
+    R -->|findings| T
+  end
+  subgraph GATE["npm run ship: one at a time"]
+    direction LR
+    L["Lock on the<br/>shared repo"] --> FT["Full test suite<br/>1,296 tests"]
+    FT -->|all green| M["main"]
+    FT -->|any failure| X["Nothing merges"]
+  end
+  subgraph REL["Release"]
+    direction LR
+    ST["Staging site<br/>auto-deploy"] --> F["Figma frame updated<br/>by the agent that<br/>changed the screen"]
+    F --> OK{"Shani approves"}
+    OK -->|go live| LV["Live site<br/>npm run release"]
+  end
+  C --> T
+  R -->|clean| L
+  M --> ST
   OK -->|change request| B
 ```
 
