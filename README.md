@@ -116,17 +116,24 @@ I built Vince by orchestrating more than 30 AI coding agents (Claude Code, Codex
 - **Review and rules.** I review their output and catch their mistakes, such as a false "no data exists" claim. Each one becomes a written rule in the agents' operating guide.
 - **Quality gate.** Nothing merges without passing 1,200+ tests. Every UI change gets Playwright before/after screenshots on a separate staging site before it goes to production.
 
-### Beta change-request loop
+### Beta change-request loop (in use since November 2026)
 
-- **From phone to server.** A button in the iPhone beta sends a change request with photos and context (screen, theme, version and screen size) to a separate Cloudflare Workers backend.
-- **Security and tracking.** The access key is stored on the server as a hash, requests are numbered, and each one keeps a status history.
-- **Agents work through a CLI.** Every status change records the agent's name, the commit SHA and the branch.
-- **Verified on the phone.** The phone marks a request as live on staging only after it checks that the running build really contains that commit.
+**The problem.** I run Vince as a solo developer coordinating a team of AI coding agents. Most of my product feedback happens on my phone, while I'm driving around or using the app. I needed a way to turn "this looks wrong" into a tracked task an agent can act on, without writing tickets on a laptop and without losing context.
+
+**What I built:** a closed loop from my iPhone to my AI agents and back.
+
+1. **In-app request button.** The beta build (staging site and local builds only, never the store app) shows a small floating button. Tapping it opens a request form where I describe the change and attach photos or screenshots. The request is sent with its context, captured automatically: which screen I was on, day or night theme, app version and screen size.
+2. **Dedicated request server.** Requests go to a separate serverless backend on Cloudflare Workers, apart from the app's user reports. Access requires a personal key that is delivered once by link, stored on the phone, and kept on the server only as a hash. Every request gets a number, and every status change is recorded in a per-request history.
+3. **Agent-facing CLI.** Agents work through a small command-line tool: list the open requests, show one request (text, screen, context and history, with the photos downloaded into the project), and move it between statuses: new, working, ready, published and closed. Each status change carries the agent's name, the commit SHA and the branch.
+4. **Honest status on the phone.** The request list on my phone is color-coded: orange while the change is not yet on the staging site, blue only when it is really live there, and green once it is published to production (moved to a history tab). Blue is not taken from the agent's word: the app checks the staging site's deployed version file and turns a request blue only when the running build actually contains that request's commit.
+5. **Part of the full pipeline.** A request flows into the same process as all agent work. The agent works in its own copy, the change passes the full automated test suite (1,200+ tests) and a code-review agent, and it merges through a locked ship script to the staging site. The updated screens are pushed into the Figma file, and the status returns to my phone automatically.
+
+**Why it matters.** It closes the gap between noticing a problem in real use and getting it fixed. It gives me a reliable view of what is actually deployed, rather than what an agent claims, and keeps a full audit trail for every request. It turned my phone into the control panel for a multi-agent development team.
 
 ## Live demo and launch video
 
 - Try the app: **[https://hiivince.pages.dev](https://hiivince.pages.dev)**
-- Watch the launch video: **[YouTube](https://www.youtube.com/watch?v=U-7Ho6c6L10)**. I edited it in [ComCut](https://github.com/shanihadad55/brand-commercial-video-editor), the brand video editor I built.
+- Watch the launch video: **[YouTube](https://www.youtube.com/watch?v=U-7Ho6c6L10)**. I edited it in [ComCut](https://github.com/shanihadad55/ComCut-brand-commercial-video-editor), the brand video editor I built.
 
 ## Source code
 
