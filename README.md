@@ -13,13 +13,24 @@
 
 <p align="center">
   <a href="https://hiivince.pages.dev"><strong>Live demo</strong></a>
-  ·
+  |
+  <a href="https://www.youtube.com/watch?v=U-7Ho6c6L10"><strong>Launch video</strong></a>
+  |
   Hebrew RTL PWA
-  ·
+  |
   Day and night themes
 </p>
 
 ---
+
+## At a glance
+
+| | |
+|---|---|
+| **Coverage** | 1,374 parking lots, 1,031 bus lanes and 770+ cameras across 117 cities |
+| **Quality gate** | 1,200+ automated tests on every change, a staging site and Playwright visual checks |
+| **How it was built** | 30+ AI coding agents working in parallel, which I coordinated, reviewed and ran in production |
+| **Role** | Founder and developer, October 2026 to present |
 
 ## The problem
 
@@ -49,7 +60,9 @@ Vince brings that into one installable, Hebrew, right-to-left progressive web ap
 
 ## Architecture and tech stack
 
-The client is a vanilla JavaScript PWA (ES modules, Vite) with a MapLibre GL map and official RTL text support. It is hosted on Cloudflare Pages, with Cloudflare Workers for lightweight server-side features such as user reports.
+The client is a vanilla JavaScript PWA (ES modules, Vite) with a MapLibre GL map and official RTL text support. It is hosted on Cloudflare Pages. HTTP APIs run on Cloudflare Workers with a D1 (SQL) database, for features such as user reports and change requests. An Oracle Cloud Ubuntu server runs nginx and Photon address search, and connects to Cloudflare through Cloudflare Tunnel; I manage it over SSH.
+
+The product calls LLMs through their APIs with function calling, including OCR of street-sign photos.
 
 ```mermaid
 flowchart LR
@@ -82,21 +95,38 @@ flowchart LR
   UI --> Rules
 ```
 
-**Stack:** JavaScript, Vite, MapLibre GL, PWA, Cloudflare Pages, Cloudflare Workers, Node.js test runner, Playwright visual tests.
+**Stack:** JavaScript, Vite, MapLibre GL, PWA, Cloudflare Pages, Workers and D1 (SQL), Oracle Cloud Ubuntu, nginx, Photon, Cloudflare Tunnel, Node.js and Python, LLM APIs with function calling, GitHub Actions, Node.js test runner, Playwright visual tests.
 
 ## Data engineering
 
 Vince is as much a data and rules project as it is a map UI:
 
-- Integrates government open datasets, including Ministry of Transport bus-lane data.
-- Incorporates municipal GIS layers and parking-operator tariffs.
+- Node.js and Python ETL pipelines merge data.gov.il open data, municipal ArcGIS layers and parking-operator sites.
+- AI-based OCR extracts data from street-sign photos.
 - A rules engine turns those sources into a timely answer — by city, street, side, hour, and day of week.
-- **900+ automated tests** cover answers, tariffs, and visual snapshots of key screens.
-- Built with a structured, multi-agent, AI-assisted workflow: tests first, a shared task board, and isolated feature branches.
+- **1,200+ automated tests** cover answers, tariffs, and visual snapshots of key screens.
+- Result: 1,374 parking lots, 1,031 bus lanes and 770+ cameras across 117 cities.
 
-## Live demo
+## How I built it: a team of 30+ AI agents
 
-Try the app: **[https://hiivince.pages.dev](https://hiivince.pages.dev)**
+I built Vince by orchestrating more than 30 AI coding agents (Claude Code, Codex, GPT and Grok) working in parallel, and I treat them like a team I lead.
+
+- **One branch per agent.** Each agent works in its own clone and branch, with a task card per job and a separate lane per area: data server, search, design and legal texts.
+- **Shared coordination.** A task board, a work log, a question file and a shared merge lock I designed, so agents never overwrite each other's work.
+- **Review and rules.** I review their output and catch their mistakes, such as a false "no data exists" claim. Each one becomes a written rule in the agents' operating guide.
+- **Quality gate.** Nothing merges without passing 1,200+ tests. Every UI change gets Playwright before/after screenshots on a separate staging site before it goes to production.
+
+### Beta change-request loop
+
+- **From phone to server.** A button in the iPhone beta sends a change request with photos and context (screen, theme, version and screen size) to a separate Cloudflare Workers backend.
+- **Security and tracking.** The access key is stored on the server as a hash, requests are numbered, and each one keeps a status history.
+- **Agents work through a CLI.** Every status change records the agent's name, the commit SHA and the branch.
+- **Verified on the phone.** The phone marks a request as live on staging only after it checks that the running build really contains that commit.
+
+## Live demo and launch video
+
+- Try the app: **[https://hiivince.pages.dev](https://hiivince.pages.dev)**
+- Watch the launch video: **[YouTube](https://www.youtube.com/watch?v=U-7Ho6c6L10)**. I edited it in [ComCut](https://github.com/shanihadad55/brand-commercial-video-editor), the brand video editor I built.
 
 ## Source code
 
@@ -105,4 +135,5 @@ Source code is private; available on request for interview.
 ## Contact
 
 - GitHub: [shanihadad55](https://github.com/shanihadad55)
+- LinkedIn: [linkedin.com/in/shanihadad](https://linkedin.com/in/shanihadad)
 - Email: shanihadad55@gmail.com
