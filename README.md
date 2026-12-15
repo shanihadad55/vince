@@ -28,53 +28,42 @@ I built Vince end to end as a solo founder and developer. I designed the mobile 
 
 ## What drivers see
 
-<table align="center">
-<tr>
-<td align="center" valign="top"><img src="screenshots/dec-2026/parking-allowed-day.webp" alt="A green curbside parking verdict in day mode, with the hourly rate and nearby lots" width="230"><br><sub>Parking allowed now: ₪6.90 an hour, with nearby lots</sub></td>
-<td align="center" valign="top"><img src="screenshots/dec-2026/parking-restricted-day.webp" alt="Red curbside parking verdict in day mode, explaining the resident-permit restriction and showing nearby lots" width="230"><br><sub>Not now: zone permit holders only, 7:00–17:00</sub></td>
-<td align="center" valign="top"><img src="screenshots/dec-2026/parking-lots-map-list.webp" alt="A map of parking lots with a list showing prices for a two-hour stay and directions" width="230"><br><sub>Lots near the destination, priced for a two-hour stay</sub></td>
-</tr>
-</table>
+<p align="center">
+  <img src="screenshots/dec-2026/card-parking-allowed-day.webp" alt="A green curbside parking verdict in day mode, with the hourly rate and nearby lots" width="260">
+  <img src="screenshots/dec-2026/card-parking-restricted-day.webp" alt="Red curbside parking verdict in day mode, explaining the resident-permit restriction and showing nearby lots" width="260">
+  <img src="screenshots/dec-2026/card-parking-lots-map-list.webp" alt="A map of parking lots with a list showing prices for a two-hour stay and directions" width="260">
+</p>
 
 - **Street parking.** Get a decision for the selected curb. The parking profile lets Vince account for permits and eligibility, and the verdict can explain the restriction or show nearby alternatives.
 - **Bus lanes.** See whether a lane is open to the driver and when the restriction changes. The two screens below show the same lane at noon and at rush hour.
 - **Parking lots.** Search by destination or current location, enter the planned duration and compare estimated totals on the map and list. Filters include free, paid and municipal lots.
 - **On the road.** Browse parking and enforcement cameras by type, see nearby roadworks, and use optional voice alerts. The mobile UI has day and night themes.
 
-<table align="center">
-<tr>
-<td align="center" valign="top"><img src="screenshots/dec-2026/bus-lane-open-day.webp" alt="Day view showing a bus lane open to the driver at noon" width="230"><br><sub>12:00: the bus lane is open to you until 14:00</sub></td>
-<td align="center" valign="top"><img src="screenshots/dec-2026/bus-lane-restricted-day.webp" alt="The same lane at 5:30 p.m., showing a red restriction and when access resumes" width="230"><br><sub>17:30: the same lane is closed until 19:00</sub></td>
-</tr>
-</table>
+<p align="center">
+  <img src="screenshots/dec-2026/card-bus-lane-open-day.webp" alt="Day view showing a bus lane open to the driver at noon" width="260">
+  <img src="screenshots/dec-2026/card-bus-lane-restricted-day.webp" alt="The same lane at 5:30 p.m., showing a red restriction and when access resumes" width="260">
+</p>
 
 ## Screenshot gallery
 
 ### Map, search and parking profile
 
-<table align="center">
-<tr>
-<td align="center" valign="top"><img src="screenshots/dec-2026/home-day.webp" alt="Vince home map in day mode, with a nearby curb rule and shortcuts to check parking" width="230"><br><sub>Home map: what applies around you right now</sub></td>
-<td align="center" valign="top"><img src="screenshots/dec-2026/destination-search.webp" alt="Hebrew destination search with location, parking lots, roadworks and bus-lane categories" width="230"><br><sub>Destination search with lots, roadworks and bus lanes</sub></td>
-<td align="center" valign="top"><img src="screenshots/dec-2026/parking-profile.webp" alt="Driver parking profile for specifying permits and eligibility" width="230"><br><sub>Parking profile: the permits that change the answer</sub></td>
-</tr>
-</table>
+<p align="center">
+  <img src="screenshots/dec-2026/card-home-day.webp" alt="Vince home map in day mode, with a nearby curb rule and shortcuts to check parking" width="260">
+  <img src="screenshots/dec-2026/card-destination-search.webp" alt="Hebrew destination search with location, parking lots, roadworks and bus-lane categories" width="260">
+  <img src="screenshots/dec-2026/card-parking-profile.webp" alt="Driver parking profile for specifying permits and eligibility" width="260">
+</p>
 
 ### Cameras and driving alerts (night theme)
 
-<table align="center">
-<tr>
-<td align="center" valign="top"><img src="screenshots/dec-2026/camera-overview.webp" alt="Camera map highlighting clusters and filtering parking, bus-lane and speed cameras" width="230"><br><sub>Camera map: parking, bus-lane and speed cameras</sub></td>
-<td align="center" valign="top"><img src="screenshots/dec-2026/camera-list.webp" alt="Nearby bus-lane cameras listed with distances and active hours" width="230"><br><sub>Nearby bus-lane cameras with distance and active hours</sub></td>
-</tr>
-</table>
-
-<table align="center">
-<tr>
-<td align="center" valign="top"><img src="screenshots/dec-2026/speed-camera-alert.webp" alt="Purple speed camera alert showing a posted 50 km/h limit on the night map" width="230"><br><sub>Night drive: speed camera ahead, 50 km/h</sub></td>
-<td align="center" valign="top"><img src="screenshots/dec-2026/parking-camera-alert.webp" alt="Teal parking enforcement camera alert ahead on a side street" width="230"><br><sub>Parking-enforcement camera ahead on a side street</sub></td>
-</tr>
-</table>
+<p align="center">
+  <img src="screenshots/dec-2026/card-camera-overview.webp" alt="Camera map highlighting clusters and filtering parking, bus-lane and speed cameras" width="260">
+  <img src="screenshots/dec-2026/card-camera-list.webp" alt="Nearby bus-lane cameras listed with distances and active hours" width="260">
+</p>
+<p align="center">
+  <img src="screenshots/dec-2026/card-speed-camera-alert.webp" alt="Purple speed camera alert showing a posted 50 km/h limit on the night map" width="260">
+  <img src="screenshots/dec-2026/card-parking-camera-alert.webp" alt="Teal parking enforcement camera alert ahead on a side street" width="260">
+</p>
 
 ## From fragmented data to a decision
 
