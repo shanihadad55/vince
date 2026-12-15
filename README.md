@@ -10,6 +10,10 @@
   <a href="https://hiivince.pages.dev"><strong>Try the live app</strong></a>
   ·
   <a href="https://www.youtube.com/watch?v=U-7Ho6c6L10"><strong>Watch the launch film</strong></a>
+  ·
+  <a href="#screenshot-gallery"><strong>Screenshot gallery</strong></a>
+  ·
+  <a href="#from-fragmented-data-to-a-decision"><strong>Engineering</strong></a>
 </p>
 
 Can I park here right now? Is this bus lane open to me? How much will I pay if I stay for two hours? Vince brings those decisions into a single mobile map. It combines local rules, permit eligibility, lane schedules and parking tariffs in an installable Hebrew app with a right-to-left interface.
@@ -38,10 +42,9 @@ I built Vince end to end as a solo founder and developer. I designed the mobile 
   <img src="screenshots/dec-2026/bus-lane-restricted-day.webp" alt="The same lane at 5:30 p.m., showing a red restriction and when access resumes" width="244">
 </p>
 
-<details>
-<summary><strong>Explore the full gallery</strong></summary>
+## Screenshot gallery
 
-**Map and destination search**
+### Map and destination search
 
 <p align="center">
   <img src="screenshots/dec-2026/home-day.webp" alt="Vince home map in day mode, with a nearby curb rule and shortcuts to check parking" width="244">
@@ -49,7 +52,7 @@ I built Vince end to end as a solo founder and developer. I designed the mobile 
   <img src="screenshots/dec-2026/destination-search.webp" alt="Hebrew destination search with location, parking lots, roadworks and bus-lane categories" width="244">
 </p>
 
-**Street parking and permit profile**
+### Street parking and permit profile
 
 <p align="center">
   <img src="screenshots/dec-2026/parking-restricted-day.webp" alt="Red curbside parking verdict in day mode, explaining the resident-permit restriction and showing nearby lots" width="244">
@@ -57,7 +60,7 @@ I built Vince end to end as a solo founder and developer. I designed the mobile 
   <img src="screenshots/dec-2026/parking-profile.webp" alt="Driver parking profile for specifying permits and eligibility" width="244">
 </p>
 
-**Camera map and driving alerts**
+### Camera map and driving alerts
 
 <p align="center">
   <img src="screenshots/dec-2026/camera-overview.webp" alt="Camera map highlighting clusters and filtering parking, bus-lane and speed cameras" width="244">
@@ -68,8 +71,6 @@ I built Vince end to end as a solo founder and developer. I designed the mobile 
   <img src="screenshots/dec-2026/speed-camera-alert.webp" alt="Purple speed camera alert showing a posted 50 km/h limit on the night map" width="244">
   <img src="screenshots/dec-2026/parking-camera-alert.webp" alt="Teal parking enforcement camera alert ahead on a side street" width="244">
 </p>
-
-</details>
 
 ## From fragmented data to a decision
 
