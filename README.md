@@ -24,53 +24,57 @@ I built Vince end to end as a solo founder and developer. I designed the mobile 
 | --- | --- |
 | **117 cities** · **1,374 parking lots** · **1,031 bus lanes** · **770+ cameras** | **1,200+ automated tests** · Playwright visual checks · staging and production releases |
 
+**Stack:** JavaScript · Vite · MapLibre GL · PWA · Cloudflare Pages, Workers and D1 (SQL) · Node.js · Python · LLM APIs with function calling · Playwright · GitHub Actions · Oracle Cloud Ubuntu, nginx
+
 ## What drivers see
 
-<p align="center">
-  <img src="screenshots/dec-2026/parking-allowed-day.webp" alt="A green curbside parking verdict in day mode, with the hourly rate and nearby lots" width="244">
-  <img src="screenshots/dec-2026/bus-lane-open-night.webp" alt="A green bus-lane alert in night mode, with the restriction start time and the lane marked on the map" width="244">
-  <img src="screenshots/dec-2026/parking-lots-map-list.webp" alt="A map of parking lots with a list showing prices for a two-hour stay and directions" width="244">
-</p>
+<table align="center">
+<tr>
+<td align="center" valign="top"><img src="screenshots/dec-2026/parking-allowed-day.webp" alt="A green curbside parking verdict in day mode, with the hourly rate and nearby lots" width="230"><br><sub>Parking allowed now: ₪6.90 an hour, with nearby lots</sub></td>
+<td align="center" valign="top"><img src="screenshots/dec-2026/parking-restricted-day.webp" alt="Red curbside parking verdict in day mode, explaining the resident-permit restriction and showing nearby lots" width="230"><br><sub>Not now: zone permit holders only, 7:00–17:00</sub></td>
+<td align="center" valign="top"><img src="screenshots/dec-2026/parking-lots-map-list.webp" alt="A map of parking lots with a list showing prices for a two-hour stay and directions" width="230"><br><sub>Lots near the destination, priced for a two-hour stay</sub></td>
+</tr>
+</table>
 
 - **Street parking.** Get a decision for the selected curb. The parking profile lets Vince account for permits and eligibility, and the verdict can explain the restriction or show nearby alternatives.
-- **Bus lanes.** See whether a lane is open to the driver and when the restriction changes. The two screens below show the same lane at different times of day.
+- **Bus lanes.** See whether a lane is open to the driver and when the restriction changes. The two screens below show the same lane at noon and at rush hour.
 - **Parking lots.** Search by destination or current location, enter the planned duration and compare estimated totals on the map and list. Filters include free, paid and municipal lots.
 - **On the road.** Browse parking and enforcement cameras by type, see nearby roadworks, and use optional voice alerts. The mobile UI has day and night themes.
 
-<p align="center">
-  <img src="screenshots/dec-2026/bus-lane-open-day.webp" alt="Day view showing a bus lane open to the driver at noon" width="244">
-  <img src="screenshots/dec-2026/bus-lane-restricted-day.webp" alt="The same lane at 5:30 p.m., showing a red restriction and when access resumes" width="244">
-</p>
+<table align="center">
+<tr>
+<td align="center" valign="top"><img src="screenshots/dec-2026/bus-lane-open-day.webp" alt="Day view showing a bus lane open to the driver at noon" width="230"><br><sub>12:00: the bus lane is open to you until 14:00</sub></td>
+<td align="center" valign="top"><img src="screenshots/dec-2026/bus-lane-restricted-day.webp" alt="The same lane at 5:30 p.m., showing a red restriction and when access resumes" width="230"><br><sub>17:30: the same lane is closed until 19:00</sub></td>
+</tr>
+</table>
 
 ## Screenshot gallery
 
-### Map and destination search
+### Map, search and parking profile
 
-<p align="center">
-  <img src="screenshots/dec-2026/home-day.webp" alt="Vince home map in day mode, with a nearby curb rule and shortcuts to check parking" width="244">
-  <img src="screenshots/dec-2026/home-night.webp" alt="Vince home map in night mode, with nearby bus-lane and camera information" width="244">
-  <img src="screenshots/dec-2026/destination-search.webp" alt="Hebrew destination search with location, parking lots, roadworks and bus-lane categories" width="244">
-</p>
+<table align="center">
+<tr>
+<td align="center" valign="top"><img src="screenshots/dec-2026/home-day.webp" alt="Vince home map in day mode, with a nearby curb rule and shortcuts to check parking" width="230"><br><sub>Home map: what applies around you right now</sub></td>
+<td align="center" valign="top"><img src="screenshots/dec-2026/destination-search.webp" alt="Hebrew destination search with location, parking lots, roadworks and bus-lane categories" width="230"><br><sub>Destination search with lots, roadworks and bus lanes</sub></td>
+<td align="center" valign="top"><img src="screenshots/dec-2026/parking-profile.webp" alt="Driver parking profile for specifying permits and eligibility" width="230"><br><sub>Parking profile: the permits that change the answer</sub></td>
+</tr>
+</table>
 
-### Street parking and permit profile
+### Cameras and driving alerts (night theme)
 
-<p align="center">
-  <img src="screenshots/dec-2026/parking-restricted-day.webp" alt="Red curbside parking verdict in day mode, explaining the resident-permit restriction and showing nearby lots" width="244">
-  <img src="screenshots/dec-2026/parking-restricted-night.webp" alt="The resident-permit restriction and nearby alternatives in night mode" width="244">
-  <img src="screenshots/dec-2026/parking-profile.webp" alt="Driver parking profile for specifying permits and eligibility" width="244">
-</p>
+<table align="center">
+<tr>
+<td align="center" valign="top"><img src="screenshots/dec-2026/camera-overview.webp" alt="Camera map highlighting clusters and filtering parking, bus-lane and speed cameras" width="230"><br><sub>Camera map: parking, bus-lane and speed cameras</sub></td>
+<td align="center" valign="top"><img src="screenshots/dec-2026/camera-list.webp" alt="Nearby bus-lane cameras listed with distances and active hours" width="230"><br><sub>Nearby bus-lane cameras with distance and active hours</sub></td>
+</tr>
+</table>
 
-### Camera map and driving alerts
-
-<p align="center">
-  <img src="screenshots/dec-2026/camera-overview.webp" alt="Camera map highlighting clusters and filtering parking, bus-lane and speed cameras" width="244">
-  <img src="screenshots/dec-2026/camera-list.webp" alt="Nearby bus-lane cameras listed with distances and active hours" width="244">
-</p>
-
-<p align="center">
-  <img src="screenshots/dec-2026/speed-camera-alert.webp" alt="Purple speed camera alert showing a posted 50 km/h limit on the night map" width="244">
-  <img src="screenshots/dec-2026/parking-camera-alert.webp" alt="Teal parking enforcement camera alert ahead on a side street" width="244">
-</p>
+<table align="center">
+<tr>
+<td align="center" valign="top"><img src="screenshots/dec-2026/speed-camera-alert.webp" alt="Purple speed camera alert showing a posted 50 km/h limit on the night map" width="230"><br><sub>Night drive: speed camera ahead, 50 km/h</sub></td>
+<td align="center" valign="top"><img src="screenshots/dec-2026/parking-camera-alert.webp" alt="Teal parking enforcement camera alert ahead on a side street" width="230"><br><sub>Parking-enforcement camera ahead on a side street</sub></td>
+</tr>
+</table>
 
 ## From fragmented data to a decision
 
@@ -90,7 +94,7 @@ flowchart LR
 
 ## How I ran development and releases
 
-**Parallel work with review.** I gave each agent an isolated clone and branch, a task card and a defined workstream. I designed the shared task board and merge lock, reviewed changes and turned recurring mistakes into written operating rules. GitHub Actions runs automated checks, and Playwright before/after captures make UI changes reviewable on staging.
+**Parallel work with review.** I ran 30+ AI coding agents (Claude Code, Codex, GPT and Grok) in parallel. I gave each agent an isolated clone and branch, a task card and a defined workstream. I designed the shared task board and merge lock, reviewed changes with the help of a dedicated code-review agent, and turned recurring mistakes into written operating rules. GitHub Actions runs automated checks, and Playwright before/after captures make UI changes reviewable on staging.
 
 **A beta feedback loop I built for my phone.** I can report an issue from the screen where I found it. The request carries the screenshot and app context into an agent’s task, and I can see when the fix actually reaches staging.
 
@@ -108,6 +112,6 @@ flowchart LR
 
 ## Launch film and contact
 
-I made the Vince launch film to show the parking, bus-lane and garage-search flows. I edited it in ComCut, the branded video editor I also built. [Watch the launch film](https://www.youtube.com/watch?v=U-7Ho6c6L10) · [Explore ComCut](https://github.com/shanihadad55/ComCut-brand-commercial-video-editor)
+I made the Vince launch film to show the parking, bus-lane and parking-lot search flows. I edited it in ComCut, the branded video editor I also built. [Watch the launch film](https://www.youtube.com/watch?v=U-7Ho6c6L10) · [Explore ComCut](https://github.com/shanihadad55/ComCut-brand-commercial-video-editor)
 
 The app source is private and available on request for interviews. [LinkedIn](https://linkedin.com/in/shanihadad) · [GitHub](https://github.com/shanihadad55) · [Email](mailto:shanihadad55@gmail.com)
