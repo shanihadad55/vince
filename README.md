@@ -20,6 +20,12 @@ Can I park here right now? Is this bus lane open to me? How much will I pay if I
 
 I built Vince end to end as a solo founder and developer. I designed the mobile experience, built the data pipelines and rules engine, and set up the tests, staging environment and release workflow. I coordinated and reviewed work from 30+ AI coding agents across the project.
 
+## Demo
+
+https://github.com/user-attachments/assets/85613ef4-ecb0-4297-9cdc-4cc188f24ac1
+
+
+
 | Coverage | Engineering |
 | --- | --- |
 | **117 cities** · **1,374 parking lots** · **1,031 bus lanes** · **770+ cameras** | **1,200+ automated tests** · Playwright visual checks · staging and production releases |
